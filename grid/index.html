@@ -1,53 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Meu Portfólio — Desenvolvedor Web</title>
-    <link rel="stylesheet" href="portfolio-grid.css">
-</head>
-<body>
+    <link rel="stylesheet" href="portfolio-grid.css" />
+  </head>
+
+  <body>
     <header class="header-grid">
-        <h1>Prof. Dinho Zanardi</h1>
-        <nav>
-            <a href="#projetos">Projetos</a>
-            <a href="#habilidades">Habilidades</a>
-            <a href="#contato">Contato</a>
-        </nav>
+      <h1>Prof. Dinho Zanardi</h1>
+      <button id="btn-saudacao">👋 Clique para Saudação</button>
+      <button id="btn-toggle">☰ Toggle Menu</button>
+      <nav id="menu-nav">
+        <a href="#projetos">Projetos</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#contato">Contato</a>
+      </nav>
     </header>
 
-    <main class="main-grid">
-        <section id="projetos" class="projetos-grid">
-            <h2>Meus Projetos</h2>
-            <div class="cards-container">
-                <article class="card">
-                    <h3>Site Semana Web</h3>
-                    <p>Landing page com HTML semântico e CSS Grid.</p>
-                </article>
-                <article class="card">
-                    <h3>Galeria Responsiva</h3>
-                    <p>Imagens em Grid que se adaptam a qualquer tela.</p>
-                </article>
-                <article class="card">
-                    <h3>Layout Avançado</h3>
-                    <p>Header, sidebar e footer posicionados com grid-area.</p>
-                </article>
-            </div>
-        </section>
+    <main>
+      <section id="projetos" class="projetos-grid">
+        <h2>Meus Projetos</h2>
+        <div class="cards-container">
+          <article class="card" data-card="1">
+            <h3 id="card1-titulo">Site Semana Web</h3>
+            <p>Landing page com HTML semântico e CSS Grid.</p>
+          </article>
+          <article class="card" data-card="2">
+            <h3 id="card2-titulo">Galeria Responsiva</h3>
+            <p>Imagens em Grid que se adaptam a qualquer tela.</p>
+          </article>
+          <article class="card" data-card="3">
+            <h3 id="card3-titulo">Menu Interativo</h3>
+            <p>Navegação com hover e alinhamento automático.</p>
+          </article>
+        </div>
+      </section>
 
-        <section id="habilidades">
-            <h2>Habilidades</h2>
-            <ul class="habilidades-grid">
-                <li>HTML5 Semântico</li>
-                <li>CSS Grid & Flexbox</li>
-                <li>JavaScript Básico</li>
-                <li>Responsividade</li>
-            </ul>
-        </section>
+      <section id="habilidades">
+        <h2>Habilidades</h2>
+        <ul class="habilidades-grid" id="lista-habilidades">
+          <li>HTML5 Semântico</li>
+          <li>CSS Grid & Flexbox</li>
+          <li>JavaScript Básico</li>
+          <li>Responsividade</li>
+        </ul>
+      </section>
     </main>
 
-    <footer id="contato">
-        <p>Contato: prof.dinho.ti@gmail.com | LinkedIn: /edcleissonzanardi</p>
+    <section id="contato">
+      <h2>Entre em Contato</h2>
+      <form id="form-contato" method="post">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" required minlength="3" />
+
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="mensagem">Mensagem:</label>
+        <textarea id="mensagem" rows="4" required></textarea>
+
+        <div class="form-buttons">
+          <button type="submit">Enviar Mensagem</button>
+          <button type="button" id="btn-limpar">Limpar Formulário</button>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      <p>Contato: prof.dinho.ti@gmail.com | LinkedIn: /edcleissonzanardi</p>
     </footer>
-</body>
+
+    <script src="script.js"></script>
+  </body>
 </html>
