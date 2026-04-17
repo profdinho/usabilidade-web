@@ -22,7 +22,7 @@
     <main>
       <section id="projetos" class="projetos-grid">
         <h2>Meus Projetos</h2>
-        <div class="cards-container">
+        <div class="cards-container" id="cards-container">
           <article class="card" data-card="1">
             <h3 id="card1-titulo">Site Semana Web</h3>
             <p>Landing page com HTML semântico e CSS Grid.</p>
@@ -47,26 +47,40 @@
           <li>Responsividade</li>
         </ul>
       </section>
+      <section id="contato">
+        <h2>Entre em Contato</h2>
+        <form id="form-contato" method="post">
+          <label for="nome">Nome:</label>
+          <input type="text" id="nome" name="nome" required minlength="3" />
+
+          <label for="email">E-mail:</label>
+          <input type="email" id="email" name="email" required />
+
+          <label for="proj-nome">Novo Projeto Nome:</label>
+          <input type="text" id="proj-nome" name="proj-nome" placeholder="Ex: App Clima">
+
+          <label for="proj-desc">Descrição:</label>
+          <input type="text" id="proj-desc" name="proj-desc" placeholder="Breve desc">
+
+          <label for="mensagem">Mensagem:</label>
+          <textarea id="mensagem" rows="4" required></textarea>
+
+          <div class="form-buttons">
+            <button type="submit">Enviar Mensagem</button>
+            <button type="button" id="btn-limpar">Limpar Formulário</button>
+          </div>
+        </form>
+      </section>
+      <section id="api-section">
+        <h2>Dados da API (Fetch)</h2>
+        <button id="btn-fetch">Carregar Usuários API</button>
+        <ul id="lista-api"></ul>
+      </section>
+      <section id="localstorage-section">
+        <h3>Histórico de Envios (LocalStorage)</h3>
+        <ul id="historico-envios"></ul>
+      </section>
     </main>
-
-    <section id="contato">
-      <h2>Entre em Contato</h2>
-      <form id="form-contato" method="post">
-        <label for="nome">Nome:</label>
-        <input type="text" id="nome" name="nome" required minlength="3" />
-
-        <label for="email">E-mail:</label>
-        <input type="email" id="email" name="email" required />
-
-        <label for="mensagem">Mensagem:</label>
-        <textarea id="mensagem" rows="4" required></textarea>
-
-        <div class="form-buttons">
-          <button type="submit">Enviar Mensagem</button>
-          <button type="button" id="btn-limpar">Limpar Formulário</button>
-        </div>
-      </form>
-    </section>
 
     <footer>
       <p>Contato: prof.dinho.ti@gmail.com | LinkedIn: /edcleissonzanardi</p>
