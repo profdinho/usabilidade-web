@@ -1,0 +1,139 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, sans-serif; transition: background-color 0.3s ease, color 0.3s ease; }
+
+.app { min-height: 100vh; transition: all 0.3s ease; }
+.app.light { background: #f4f4f9; color: #333; }
+.app.dark { background: #1a1a2e; color: #e0e0e0; }
+
+/* 🔧 CORREÇÃO 1: TÍTULOS NO DARK MODE */
+.app.dark h1, .app.dark h2, .app.dark h3 { color: #e0e0e0; }
+
+.app.dark .header { background: #16213e; }
+.app.dark .projeto-card { background: #16213e; border-color: #0f3460; }
+.app.dark .projeto-card h3 { color: #4facfe; }
+.app.dark .habilidade-item { background: #16213e; }
+.app.dark .habilidade-item h3 { color: #e0e0e0; }
+.app.dark .habilidade-item span { color: #4facfe; }
+.app.dark .nivel-barra { background: #2a2a5e; }
+.app.dark input, .app.dark textarea { background: #0f3460; color: #e0e0e0; border-color: #2a2a5e; }
+.app.dark .footer { background: #0f3460; }
+.app.dark .nav-link { color: #e0e0e0; }
+.app.dark .nav-link.active { color: #4facfe; }
+.app.dark .badge { background: #4facfe; }
+.app.dark .hero p { color: #aaa; }
+.app.dark .projeto-card p { color: #ccc; }
+.app.dark .contato-main > p { color: #aaa; }
+
+.header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 2rem; background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  position: sticky; top: 0; z-index: 100;
+}
+.header nav ul { display: flex; list-style: none; gap: 2rem; margin: 0; padding: 0; align-items: center; }
+.nav-link { text-decoration: none; color: #333; font-weight: 500; padding: 0.5rem 0; transition: color 0.3s; }
+.nav-link:hover { color: #007bff; }
+.nav-link.active { color: #007bff; border-bottom: 2px solid #007bff; }
+.theme-btn { background: none; border: 1px solid #ddd; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-size: 1.2rem; transition: all 0.3s; }
+
+.home-main { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+.hero { text-align: center; padding: 3rem 1rem; }
+.hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+.hero p { font-size: 1.2rem; color: #666; }
+.home-main section h2 { text-align: center; font-size: 2rem; margin-bottom: 2rem; }
+.habilidades-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.habilidade-item { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center; transition: all 0.3s; }
+.habilidade-item:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+.habilidade-item h3 { margin-bottom: 1rem; font-size: 1.2rem; color: #333; }
+.nivel-barra { background: #e0e0e0; height: 14px; border-radius: 7px; overflow: hidden; margin: 0.5rem 0; }
+.nivel-fill { height: 100%; background: linear-gradient(90deg, #007bff, #00d4ff); border-radius: 7px; transition: width 1s ease; }
+.habilidade-item span { font-weight: bold; color: #007bff; }
+
+.projetos-main { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+.projetos-main h1 { text-align: center; margin-bottom: 2rem; }
+.busca-input { display: block; width: 100%; max-width: 400px; padding: 0.75rem 1rem; border: 2px solid #ddd; border-radius: 25px; font-size: 1rem; margin: 0 auto 2rem auto; outline: none; transition: border-color 0.3s; }
+.busca-input:focus { border-color: #007bff; }
+.projetos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.projeto-card { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 1px solid #eee; transition: all 0.3s; }
+.projeto-card:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
+.projeto-card h3 { color: #007bff; margin-bottom: 0.75rem; }
+.projeto-card p { color: #666; line-height: 1.6; margin-bottom: 1rem; }
+.like-btn { background: linear-gradient(45deg, #ff6b6b, #ff8e8e); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 25px; font-size: 0.9rem; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+.like-btn:hover { transform: scale(1.05); }
+.sem-resultados { text-align: center; color: #999; font-style: italic; padding: 2rem; }
+
+/* 🔧 CORREÇÃO 2: FORMULÁRIO ALINHADO */
+.contato-main { max-width: 600px; margin: 2rem auto; padding: 0 2rem; }
+.contato-main h1 { text-align: center; margin-bottom: 0.5rem; }
+.contato-main > p { text-align: center; color: #666; margin-bottom: 2rem; }
+.contato-form { display: flex; flex-direction: column; gap: 1.2rem; }
+.contato-form div { display: flex; flex-direction: column; }
+.contato-form label { font-weight: bold; margin-bottom: 0.3rem; }
+.contato-form input, .contato-form textarea {
+  padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px;
+  font-size: 1rem; font-family: inherit; transition: border-color 0.3s;
+  width: 100%;
+}
+.contato-form input:focus, .contato-form textarea:focus { outline: none; border-color: #007bff; }
+.contato-form textarea { resize: vertical; min-height: 120px; }
+.erro-msg { color: #dc3545; font-size: 0.85rem; margin-top: 0.3rem; }
+.erro-msg::before { content: "⚠ "; }
+.submit-btn {
+  background: #007bff; color: white; border: none; padding: 1rem;
+  border-radius: 8px; font-size: 1.1rem; font-weight: bold;
+  cursor: pointer; transition: background 0.3s; align-self: stretch;
+}
+.submit-btn:hover { background: #0056b3; }
+
+.notfound-main {
+  text-align: center;
+  padding: 8rem 2rem 6rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.notfound-main h1 {
+  font-size: 8rem;
+  color: #dc3545;
+  margin-bottom: 0.5rem;
+  line-height: 1.1;
+}
+.notfound-main h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  padding-top: 0.5rem;
+}
+.notfound-main p {
+  color: #666;
+  margin-bottom: 2.5rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+.notfound-main .btn-voltar {
+  display: inline-block;
+  background: #007bff;
+  color: white;
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.notfound-main .btn-voltar:hover {
+  background: #0056b3;
+}
+
+.footer { background: #2c3e50; color: #ecf0f1; text-align: center; padding: 2rem; margin-top: 3rem; }
+.footer p { margin: 0.5rem 0; }
+.footer a { color: #4facfe; text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+@media (max-width: 768px) {
+  .header { flex-direction: column; gap: 1rem; padding: 0.5rem 1rem; }
+  .header nav ul { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  .projetos-grid, .habilidades-grid { grid-template-columns: 1fr; }
+  .home-main, .projetos-main, .contato-main { padding: 0 1rem; margin: 1rem auto; }
+  .hero h1 { font-size: 2rem; }
+  .hero { padding: 2rem 1rem; }
+  .busca-input { width: 100%; }
+}

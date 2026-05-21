@@ -1,73 +1,17 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import './App.css';
 import Header from './components/Header';
 import HabilidadeItem from './components/HabilidadeItem';
 import ProjetoCard from './components/ProjetoCard';
-import Footer from './components/Footer'; 
+import Footer from './components/Footer';
 
-function App() {
-  const [tema, setTema] = useState('light');
+const App = () => {
+  const [tema, setTema] = useState(() => {
+    const saved = localStorage.getItem('portfolio-tema');
+    return saved ? saved : 'light';
+  });
   const [termoBusca, setTermoBusca] = useState('');
-  const [projetos, setProjetos] = useState([
-    {
-      id: 1,
-      titulo: 'Site Semana Web',
-      descricao: 'Landing page com HTML semântico e CSS Grid.',
-      likes: 0
-    },
-    {
-      id: 2,
-      titulo: 'Galeria Responsiva',
-      descricao: 'Imagens em Grid que se adaptam a qualquer tela.',
-      likes: 0
-    },
-    {
-      id: 3,
-      titulo: 'Menu Interativo',
-      descricao: 'Navegação com hover e alinhamento automático.',
-      likes: 0
-    },
-    {
-      id: 4,
-      titulo: 'Formulário Validado',
-      descricao: 'JS tempo real para validar campos e mostrar mensagens de erro.',
-      likes: 0
-    },
-    {
-      id: 5,
-      titulo: 'Cards Dinâmicos',
-      descricao: 'Arrays e Loops para criar cards de forma dinâmica a partir de dados.',
-      likes: 0
-    },
-    {
-      id: 6,
-      titulo: 'Portfolio React',
-      descricao: 'Um portfólio pessoal construído com React, demonstrando habilidades em frontend.',
-      likes: 0
-    },
-    {
-      id: 7,
-      titulo: 'App de Clima',
-      descricao: 'Aplicação que consulta API de clima e exibe previsões em tempo real.',
-      likes: 0
-    },
-    {
-      id: 8,
-      titulo: 'Lista de Tarefas',
-      descricao: 'Gerenciador de tarefas com persistência local e drag & drop.',
-      likes: 0
-    }
-  ]);
-
-  const toggleTema = () => {
-    setTema(tema === 'light' ? 'dark' : 'light');
-  };
-
-  const handleCurtir = (id) => {
-    setProjetos(projetos.map((p) =>
-      p.id === id ? { ...p, likes: p.likes + 1 } : p
-    ));
-  };
+  const [projetos, setProjetos] = useState([]);
 
   const habilidades = [
     { nome: 'HTML5 Semântico', nivel: '100%' },
@@ -80,47 +24,98 @@ function App() {
     { nome: 'MongoDB', nivel: '50%' }
   ];
 
-  const projetosFiltrados = projetos.filter((p) =>
-    p.titulo.toLowerCase().includes(termoBusca.toLowerCase()) ||
-    p.descricao.toLowerCase().includes(termoBusca.toLowerCase())
+  const projetosFiltrados = projetos.filter((projeto) =>
+    termoBusca === '' ||
+    projeto.titulo.toLowerCase().includes(termoBusca.toLowerCase()) ||
+    projeto.descricao.toLowerCase().includes(termoBusca.toLowerCase())
   );
+
+  const toggleTema = () => {
+    setTema((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
+
+  const handleCurtir = (id) => {
+    setProjetos((prev) =>
+      prev.map((projeto) =>
+        projeto.id === id ? { ...projeto, likes: projeto.likes + 1 } : projeto
+      )
+    );
+  };
+
+  useEffect(() => {
+    const fetchProjetos = async () => {
+      try {
+        const response = await fetch('https://jsonplaceholder.typicode.com/posts?_limit=6');
+        const posts = await response.json();
+        const apiProjetos = posts.map((post) => ({
+          id: post.id,
+          titulo: post.title,
+          descricao: post.body.substring(0, 80) + '...',
+          likes: 0,
+          fonte: 'API',
+        }));
+        setProjetos(apiProjetos);
+      } catch (error) {
+        console.error('Erro ao buscar projetos:', error);
+      }
+    };
+    fetchProjetos();
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem('portfolio-tema', tema);
+  }, [tema]);
+
+  useEffect(() => {
+    if (tema === 'dark') {
+      document.body.classList.add('dark-mode');
+    } else {
+      document.body.classList.remove('dark-mode');
+    }
+
+    return () => {
+      document.body.classList.remove('dark-mode');
+    };
+  }, [tema]);
+
+  // useEffect Define título da página
+  useEffect(() => {
+    document.title = 'Portfólio React - useEffect - Prof. Dinho Zanardi';
+  }, []);
 
   return (
     <div className={`app ${tema}`}>
       <Header
-        title="Prof. Dinho Zanardi"
+        title="Meu Portfólio"
         searchTerm={termoBusca}
         onSearchChange={(e) => setTermoBusca(e.target.value)}
         darkMode={tema === 'dark'}
         toggleDarkMode={toggleTema}
       />
-      
-      <main>
-        <section className="projetos">
-          <h2>Projetos</h2>
-          <section className="projetos-grid">
-            {projetosFiltrados.map((projeto) => (
+      <section>
+        <h2>Projetos</h2>
+        <div className="projetos-grid">
+          {projetosFiltrados.map((projeto) => (
+            <div key={projeto.id}>
               <ProjetoCard
-                key={projeto.id}
                 projeto={projeto}
                 onCurtir={() => handleCurtir(projeto.id)}
               />
-            ))}
-          </section>
-        </section>
-
-        <section className="habilidades">
-          <h2>Habilidades</h2>
-          <div className="habilidades-grid">
-            {habilidades.map((h) => (
-              <HabilidadeItem key={h.nome} nome={h.nome} nivel={h.nivel} />
-            ))}
-          </div>
-        </section>
-      </main>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section>
+        <h2>Habilidades</h2>
+        <div className="habilidades-grid">
+          {habilidades.map((h) => (
+            <HabilidadeItem key={h.nome} nome={h.nome} nivel={h.nivel} />
+          ))}
+        </div>
+      </section>
       <Footer />
     </div>
   );
-}
+};
 
 export default App;
