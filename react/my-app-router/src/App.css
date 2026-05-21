@@ -137,3 +137,143 @@ body { font-family: system-ui, -apple-system, sans-serif; transition: background
   .hero { padding: 2rem 1rem; }
   .busca-input { width: 100%; }
 }
+
+.sobre-main {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+}
+
+.sobre-hero {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.sobre-hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+.sobre-hero p { font-size: 1.15rem; color: #666; max-width: 700px; margin: 0 auto; line-height: 1.7; }
+.app.dark .sobre-hero p { color: #aaa; }
+
+.sobre-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.sobre-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.sobre-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.sobre-card h2 { font-size: 1.5rem; margin-bottom: 0.75rem; color: #007bff; }
+.app.dark .sobre-card { background: #16213e; }
+.app.dark .sobre-card h2 { color: #4facfe; }
+.app.dark .sobre-card p { color: #ccc; }
+.sobre-card p { color: #666; line-height: 1.6; }
+
+.detalhe-main {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+  text-align: left;
+}
+
+.btn-voltar-detalhe {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  transition: all 0.3s;
+  margin-bottom: 1.5rem;
+}
+
+.btn-voltar-detalhe:hover {
+  background: rgba(0, 123, 255, 0.08);
+  color: #0056b3;
+}
+
+.app.dark .btn-voltar-detalhe {
+  color: #4facfe;
+}
+
+.app.dark .btn-voltar-detalhe:hover {
+  background: rgba(79, 172, 254, 0.12);
+  color: #6fc3ff;
+}
+
+.detalhe-conteudo {
+  text-align: center;
+  padding: 2.5rem 2rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.app.dark .detalhe-conteudo {
+  background: #16213e;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.detalhe-conteudo h1 {
+  font-size: 2.2rem;
+  margin-bottom: 1.2rem;
+  color: #333;
+}
+
+.app.dark .detalhe-conteudo h1 {
+  color: #e0e0e0;
+}
+
+.detalhe-conteudo p {
+  font-size: 1.1rem;
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.app.dark .detalhe-conteudo p {
+  color: #ccc;
+}
+
+.detalhe-conteudo .badge {
+  display: inline-block;
+  background: #007bff;
+  color: white;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.btn-detalhes {
+  display: inline-block;
+  color: #007bff;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid #007bff;
+  border-radius: 25px;
+  transition: all 0.3s;
+  margin-top: 0.5rem;
+  margin-left: 0.5rem;
+}
+
+.btn-detalhes:hover { background: #007bff; color: white; }
+
+.main-content {
+  min-height: calc(100vh - 200px);
+}

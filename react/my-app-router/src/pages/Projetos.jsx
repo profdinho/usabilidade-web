@@ -1,9 +1,9 @@
+import { Link } from 'react-router-dom';
 
 const Projetos = ({ projetos, handleCurtir, termoBusca, setTermoBusca }) => {
-  const filtrados = projetos.filter(
-    (p) =>
-      p.titulo.toLowerCase().includes(termoBusca.toLowerCase()) ||
-      p.descricao.toLowerCase().includes(termoBusca.toLowerCase())
+  const filtrados = projetos.filter(p =>
+    p.titulo.toLowerCase().includes(termoBusca.toLowerCase()) ||
+    p.descricao.toLowerCase().includes(termoBusca.toLowerCase())
   );
 
   return (
@@ -14,10 +14,10 @@ const Projetos = ({ projetos, handleCurtir, termoBusca, setTermoBusca }) => {
         className="busca-input"
         placeholder="Buscar projetos..."
         value={termoBusca}
-        onChange={(e) => setTermoBusca(e.target.value)}
+        onChange={e => setTermoBusca(e.target.value)}
       />
       <div className="projetos-grid">
-        {filtrados.map((projeto) => (
+        {filtrados.map(projeto => (
           <div key={projeto.id} className="projeto-card">
             <h3>{projeto.titulo}</h3>
             <p>{projeto.descricao}</p>
@@ -25,10 +25,15 @@ const Projetos = ({ projetos, handleCurtir, termoBusca, setTermoBusca }) => {
             <button className="like-btn" onClick={() => handleCurtir(projeto.id)}>
               ❤️ Curtir
             </button>
+            <Link to={`/projetos/${projeto.id}`} className="btn-detalhes">
+              Ver detalhes
+            </Link>
           </div>
         ))}
       </div>
-      {filtrados.length === 0 && <p className="sem-resultados">Nenhum projeto encontrado.</p>}
+      {filtrados.length === 0 && (
+        <p className="sem-resultados">Nenhum projeto encontrado.</p>
+      )}
     </main>
   );
 };

@@ -6,26 +6,26 @@ const Header = ({ darkMode, toggleDarkMode }) => {
       <nav>
         <ul>
           <li>
-            <NavLink
-              to="/"
-              className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
-            >
+            <NavLink to="/home" className={({ isActive }) => 
+              isActive ? 'nav-link active' : 'nav-link'}>
               Home
             </NavLink>
           </li>
           <li>
-            <NavLink
-              to="/projetos"
-              className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
-            >
+            <NavLink to="/sobre" className={({ isActive }) => 
+              isActive ? 'nav-link active' : 'nav-link'}>
+              Sobre
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/projetos" className={({ isActive }) => 
+              isActive ? 'nav-link active' : 'nav-link'}>
               Projetos
             </NavLink>
           </li>
           <li>
-            <NavLink
-              to="/contato"
-              className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
-            >
+            <NavLink to="/contato" className={({ isActive }) => 
+              isActive ? 'nav-link active' : 'nav-link'}>
               Contato
             </NavLink>
           </li>

@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Header from './components/Header';
-import Footer from './components/Footer';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import Layout from './components/Layout';
 import Home from './pages/Home';
+import Sobre from './pages/Sobre';
 import Projetos from './pages/Projetos';
 import Contato from './pages/Contato';
 import NotFound from './pages/NotFound';
+import DetalheProjeto from './pages/DetalheProjeto';
 import './App.css';
 
 const PROJETOS_INICIAIS = [
@@ -17,10 +18,7 @@ const PROJETOS_INICIAIS = [
 ];
 
 function App() {
-  const [tema, setTema] = useState(() => {
-    const saved = localStorage.getItem('portfolio-tema');
-    return saved ? saved : 'light';
-  });
+  const [tema, setTema] = useState(() => localStorage.getItem('portfolio-tema') || 'light');
   const [termoBusca, setTermoBusca] = useState('');
   const [projetos, setProjetos] = useState(PROJETOS_INICIAIS);
 
@@ -28,65 +26,45 @@ function App() {
   const darkMode = tema === 'dark';
 
   const handleCurtir = (id) => {
-    setProjetos(prev =>
-      prev.map(p => p.id === id ? { ...p, likes: p.likes + 1 } : p)
-    );
+    setProjetos(prev => prev.map(p => p.id === id ? { ...p, likes: p.likes + 1 } : p));
   };
 
-  // Effect 1: Fetch projetos da API
   useEffect(() => {
-    const fetchProjetos = async () => {
-      try {
-        const response = await fetch('https://jsonplaceholder.typicode.com/posts?_limit=6');
-        const posts = await response.json();
-        const apiProjetos = posts.map(post => ({
+    fetch('https://jsonplaceholder.typicode.com/posts?_limit=3')
+      .then(response => response.json())
+      .then(data => {
+        const postsApi = data.map(post => ({
           id: post.id + 100,
           titulo: post.title,
           descricao: post.body.substring(0, 80) + '...',
           likes: 0,
           fonte: 'API'
         }));
-        setProjetos(apiProjetos);
-      } catch (error) {
-        console.error('Erro ao buscar projetos:', error);
-      }
-    };
-    fetchProjetos();
+        setProjetos(prev => [...prev, ...postsApi]);
+      });
   }, []);
 
-  // Effect 2: Salva tema no localStorage e aplica classe no body
   useEffect(() => {
     localStorage.setItem('portfolio-tema', tema);
-    if (darkMode) {
-      document.body.classList.add('dark-mode');
-    } else {
-      document.body.classList.remove('dark-mode');
-    }
-    return () => document.body.classList.remove('dark-mode');
-  }, [tema, darkMode]);
+    document.body.className = darkMode ? 'dark-mode' : '';
+  }, [tema]);
 
   return (
     <Router>
-      <div className={`app ${tema}`}>
-        <Header darkMode={darkMode} toggleDarkMode={toggleTema} />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route
-            path="/projetos"
-            element={
-              <Projetos
-                projetos={projetos}
-                handleCurtir={handleCurtir}
-                termoBusca={termoBusca}
-                setTermoBusca={setTermoBusca}
-              />
-            }
-          />
+      <Routes>
+        <Route element={<Layout darkMode={darkMode} toggleDarkMode={toggleTema} />}>
+          <Route path="/" element={<Navigate to="/home" replace />} />
+          <Route path="/home" element={<Home />} />
+          <Route path="/sobre" element={<Sobre />} />
+          <Route path="/projetos" element={
+            <Projetos projetos={projetos} handleCurtir={handleCurtir}
+              termoBusca={termoBusca} setTermoBusca={setTermoBusca} />
+          } />
+          <Route path="/projetos/:id" element={<DetalheProjeto projetos={projetos} />} />
           <Route path="/contato" element={<Contato />} />
           <Route path="*" element={<NotFound />} />
-        </Routes>
-        <Footer />
-      </div>
+        </Route>
+      </Routes>
     </Router>
   );
 }
